@@ -1,0 +1,75 @@
+:root {
+  --borrow-bg: #000000; /* Deep black for perfect background match */
+}
+
+/* ============================
+   WRAPPER
+   ============================ */
+.zoom-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--borrow-bg);
+}
+
+/* ============================
+   BACKGROUND IMAGE (ZOOM)
+   ============================ */
+.zoom-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  scale: 1;
+  opacity: 1;
+  z-index: 1; /* stays behind text */
+}
+
+/* ============================
+   TEXT LOOP (INFINITE MARQUEE)
+   ============================ */
+.textloop-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  overflow: hidden;
+  z-index: 2; /* above image */
+  opacity: 0; /* hidden until GSAP shows it */
+  background: var(--borrow-bg); /* ensures smooth transition behind text */
+}
+
+.textloop-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+
+.textloop-track h1 {
+  display: inline-block;
+  font-family: "Gilroy", sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  padding-right: 3rem; /* spacing between repeats */
+}
+
+.textloop-track h1 span {
+  -webkit-text-stroke: 1px white;
+  color: transparent;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

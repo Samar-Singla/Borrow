@@ -1,0 +1,928 @@
+/* * ========================================
+ * Main Page Styles for app/page.tsx
+ * THIS IS THE NEW UI
+ * ========================================
+ */
+
+.pageWrapper {
+  min-height: 100vh;
+  /* Subtle gradient background as requested */
+  background:black;
+  color: var(--foreground);
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.maxWidthContainer {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (max-width: 640px) {
+  .maxWidthContainer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* * ========================================
+ * Header & Navigation
+ * ========================================
+ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  /* Modern "glassmorphism" effect */
+  background-color: rgba(var(--background-rgb), 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 0 1.5rem;
+  }
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logoBox {
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--primary);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navLink {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--primary);
+}
+
+.navActions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .navLinks {
+    display: none;
+  }
+}
+
+/* * ========================================
+ * Reusable Button Components (Replaces shadcn)
+ * ========================================
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.buttonPrimary {
+  background-color: var(--primary);
+  color: rgb(var(--primary-foreground));
+}
+
+.buttonPrimary:hover {
+  box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.3);
+  filter: brightness(1.1);
+}
+
+.buttonGhost {
+  background-color: transparent;
+  color: var(--muted-foreground);
+}
+
+.buttonGhost:hover {
+  color: var(--foreground);
+  background-color: var(--muted);
+}
+
+.buttonOutline {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.buttonOutline:hover {
+  background-color: var(--muted);
+}
+
+.buttonLarge {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  gap: 0.5rem;
+}
+
+/* * ========================================
+ * Hero Section
+ * ========================================
+ */
+.heroSection {
+  position: relative; /* For 3JS background */
+  padding-top: 18rem; 
+  padding-bottom: 10rem;
+  text-align: left;
+}
+
+.particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  opacity: 0.5;
+  /* Fades the particle effect at the edges */
+  mask-image: radial-gradient(circle at center, white 0%, transparent 70%);
+}
+
+.heroContent {
+  position: relative; /* To appear above canvas */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.heroChip {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
+  background-color: rgba(var(--primary-rgb), 0.1);
+}
+
+.heroChip span {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  font-size: 4.5rem; 
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.heroTitle .highlight {
+  color: var(--primary);
+}
+
+.heroSubtitle {
+  font-size: 1.25rem; 
+  color: var(--muted-foreground);
+  max-width: 48rem; /* max-w-3xl */
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding-top: 14rem;
+    padding-bottom: 8rem;
+    text-align: center;
+  }
+  .heroTitle {
+    font-size: 3.75rem; 
+  }
+  .heroSubtitle {
+    font-size: 1.125rem;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+}
+
+.heroActions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+
+@media (max-width: 640px) {
+  .heroActions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .heroActions .button {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* * ========================================
+ * Shared Sections & Cards
+ * ========================================
+ */
+.section {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+.sectionTitleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 6rem;
+}
+
+.sectionTitle {
+  font-size: 3.75rem; 
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.sectionDivider {
+  width: 6rem;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--primary), #60a5fa);
+}
+
+@media (max-width: 768px) {
+  .sectionTitle {
+    font-size: 3rem; 
+  }
+  .sectionTitleContainer {
+    margin-bottom: 4rem;
+  }
+}
+
+.dividerContainer {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(var(--primary-rgb), 0.3), transparent);
+}
+
+/* Base Card Style */
+.card {
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: rgba(var(--card-rgb), 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--primary-rgb), 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* * ========================================
+ * Stats Section
+ * ========================================
+ */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.statCard {
+  /* Inherits from .card */
+}
+
+.statNumber {
+  font-size: 3.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.statLabel {
+  color: var(--muted-foreground);
+  font-weight: 500;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  .statNumber {
+    font-size: 3rem;
+  }
+}
+
+/* * ========================================
+ * "How It Works" & "Why Borrow" Sections
+ * ========================================
+ */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.featureCard {
+  /* Inherits from .card */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  cursor: default; /* Change cursor if they are links */
+}
+
+.featureIconContainer {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  background-color: rgba(var(--primary-rgb), 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.featureCard:hover .featureIconContainer {
+  transform: scale(1.1);
+  background-color: rgba(var(--primary-rgb), 0.2);
+}
+
+.featureStepNumber {
+  font-size: 3.75rem;
+  font-weight: 700;
+  color: rgba(var(--foreground-rgb), 0.1); /* Subtle step number */
+  transition: color 0.3s ease;
+}
+
+.featureCard:hover .featureStepNumber {
+  color: rgba(var(--primary-rgb), 0.3);
+}
+
+.featureTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.featureDescription {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* * ========================================
+ * Final CTA
+ * ========================================
+ */
+.ctaBox {
+  background-color: rgba(var(--card-rgb), 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--primary-rgb), 0.5);
+  border-radius: var(--radius);
+  padding: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  box-shadow: 0 20px 40px rgba(var(--primary-rgb), 0.1);
+}
+
+.ctaTitle {
+  font-size: 3.75rem; 
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.ctaDescription {
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  line-height: 1.6;
+}
+
+.ctaButtonContainer {
+  padding-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .ctaBox {
+    padding: 3rem;
+  }
+  .ctaTitle {
+    font-size: 3rem;
+  }
+}
+@media (max-width: 640px) {
+  .ctaBox {
+    padding: 2rem;
+  }
+}
+
+/* * ========================================
+ * Footer
+ * ========================================
+ */
+.footer {
+  padding: 4rem 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 10rem;
+}
+
+.footerContent {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footerCopyright {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 768px) {
+  .footerContent {
+    flex-direction: column;
+  }
+}
+/* ========================================
+ * Infinite Loop Scroll for Stats Section
+ * ======================================== */
+
+.statsLoopSection {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.statsLoopWrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.statsLoopTrack {
+  display: flex;
+  width: calc(200%);
+  animation: scrollStatsLoop 25s linear infinite;
+}
+
+.statsLoopItem {
+  flex: 0 0 auto;
+  width: 280px;
+  margin-right: 1.5rem;
+  text-align: center;
+  background-color: rgba(var(--card-rgb), 0.6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.statsLoopItem:hover {
+  transform: scale(1.05);
+  border-color: rgba(var(--primary-rgb), 0.5);
+}
+
+/* Infinite horizontal scroll animation */
+@keyframes scrollStatsLoop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Make sure it looks good on smaller screens */
+@media (max-width: 768px) {
+  .statsLoopItem {
+    width: 220px;
+    font-size: 0.9rem;
+  }
+  .statsLoopTrack {
+    animation-duration: 20s;
+  }
+}
+/* ========================================
+ * Flip Cards – fixed height expansion
+ * ======================================== */
+
+.flipCard {
+  perspective: 1200px;
+  width: 100%;
+  height: 400px; /* Increased vertical length */
+  cursor: pointer;
+  position: relative;
+  display: flex; /* ensures the card expands vertically */
+}
+
+.flipInner {
+  position: relative;
+  width: 100%;
+  height: 100%; /* ensures it fills the card */
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.flipCard:hover .flipInner {
+  transform: rotateY(180deg);
+}
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  width: 100%;
+  height: 100%; /* ensures both sides match card height */
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* FRONT SIDE */
+.flipFront {
+  background-color: rgba(var(--card-rgb), 0.6);
+  color: var(--foreground);
+}
+
+/* BACK SIDE */
+.flipBack {
+  background-color: rgba(var(--primary-rgb), 0.15);
+  color: var(--foreground);
+  transform: rotateY(180deg);
+}
+
+/* FRONT CONTENT */
+.flipFront .featureIconContainer {
+  width: 4rem;
+  height: 4rem;
+  background-color: rgba(var(--primary-rgb), 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.75rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.flipFront .featureTitle {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* BACK CONTENT */
+.flipBack .featureDescription {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--foreground);
+  padding: 0 1.5rem;
+}
+
+/* GRID UPDATE TO PREVENT SQUISHING */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: stretch; /* ensures vertical growth works */
+}
+
+@media (max-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .flipCard {
+    height: 300px;
+  }
+}
+/* ========================================
+ * FINAL FIXED FLIP CARD DESIGN
+ * ======================================== */
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  align-items: stretch; /* ensures all cards fill same height */
+}
+
+.flipCard {
+  perspective: 1000px;
+  position: relative;
+  width: 100%;
+  min-height: 350px; /* Controls vertical length */
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+}
+
+.flipInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.flipCard:hover .flipInner {
+  transform: rotateY(180deg);
+}
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  backface-visibility: hidden;
+  background: rgba(var(--card-rgb), 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Front face */
+.flipFront {
+  background: rgba(var(--card-rgb), 0.25);
+  z-index: 2;
+}
+
+.flipFront .featureIconContainer {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+  background-color: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.flipFront .featureTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--foreground);
+  text-align: center;
+}
+
+/* Back face */
+.flipBack {
+  transform: rotateY(180deg);
+  background: rgba(var(--primary-rgb), 0.2);
+}
+
+.flipBack .featureDescription {
+  font-size: 1.2rem;
+  color: var(--foreground);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.6;
+  padding: 1rem 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+  .flipCard {
+    min-height: 300px;
+  }
+}
+/* ======================================================
+ * FINAL FIXED FLIP CARDS – full-height rectangular design
+ * ====================================================== */
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start; /* allow independent height */
+}
+
+.flipCard {
+  perspective: 1200px;
+  position: relative;
+  width: 100%;
+  min-height: 400px;        /* vertical length */
+  cursor: pointer;
+}
+
+.flipInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+  transform-origin: center;
+}
+
+.flipCard:hover .flipInner {
+  transform: rotateY(180deg);
+}
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  inset: 0;                 /* replaces width+height 100% */
+  backface-visibility: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* FRONT */
+.flipFront {
+  background: rgba(var(--card-rgb), 0.25);
+  z-index: 2;
+}
+
+.flipFront .featureIconContainer {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+  background-color: rgba(var(--primary-rgb), 0.15);
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.flipFront .featureTitle {
+  font-size: 5 rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* BACK */
+.flipBack {
+  transform: rotateY(180deg);
+  background: rgba(var(--primary-rgb), 0.25);
+}
+
+.flipBack .featureDescription {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--foreground);
+  padding: 0 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+  .flipCard {
+    min-height: 320px;
+  }
+}
+.card { height: auto !important; }
+.flipCard,
+.flipInner,
+.flipFront,
+.flipBack {
+  min-height: inherit !important;
+  height: auto !important;
+}
+@media (max-width: 640px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+  .flipCard {
+    min-height: 450px;
+  }
+}
+.pageWrapper {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 10, 20, 1) 0%,       /* almost black navy top */
+    rgba(8, 18, 35, 1) 50%,      /* deep dark blue mid */
+    rgba(5, 10, 20, 1) 100%      /* almost black navy bottom */
+  ) !important;
+  color: var(--foreground);
+  overflow-x: hidden;
+  position: relative;
+  z-index: 0;
+}
