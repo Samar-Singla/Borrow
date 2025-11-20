@@ -90,11 +90,10 @@ const loadUserRequests = async () => {
 
   if (loading) {
     return (
-     <main className="min-h-screen bg-gradient-to-b from-[#050B16] via-[#08152A] to-[#050B16] text-foreground">
-
+      <main className="min-h-screen bg-[#020617] text-foreground pt-20">
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="space-y-4 text-center">
-            <Loader2 className="w-12 h-12 animate-spin mx-auto text-indigo-400" />
+            <Loader2 className="w-12 h-12 animate-spin mx-auto text-sky-400" />
             <p className="text-slate-400">Loading items...</p>
           </div>
         </div>
@@ -103,43 +102,37 @@ const loadUserRequests = async () => {
   }
 
   return (
-   <main className="min-h-screen bg-gradient-to-b from-[#0A192F] via-[#0F2850] to-[#0A192F] text-foreground">
-
-   
-
-
+    <main className="min-h-screen bg-[#020617] text-foreground pt-8">
       {/* Search & Filter */}
-      <section className="px-8 py-12 max-w-7xl mx-auto">
-        <div className="space-y-6">
-          <div className="fade-in-up">
-            <h1 className="text-5xl font-black text-balance-tight mb-2 text-slate-100">Explore Items</h1>
-            <p className="text-slate-400">Find everything you need, shared by your community</p>
+      <section className="px-8 py-8 max-w-7xl mx-auto">
+        <div className="space-y-8">
+          <div className="fade-in-up text-center max-w-2xl mx-auto">
+            <h1 className="text-5xl font-black text-balance-tight mb-3 text-slate-50">Explore Items</h1>
+            <p className="text-slate-400 text-lg">Find everything you need, shared by your community</p>
           </div>
 
-          <div className="flex flex-col gap-6 fade-in-up" style={{ animationDelay: "0.1s" }}>
-            <div className="flex items-center gap-3 group">
-             <Search className="w-5 h-5 text-primary transition-colors group-focus-within:text-primary" />
-
-<Input
-  placeholder="Search items... camera, tent, tools..."
-  value={searchTerm}
-  onChange={(e) => setSearchTerm(e.target.value)}
-  className="border-0 border-b-2 border-slate-800 bg-transparent px-3 py-4 text-lg text-slate-100 placeholder:text-slate-500 
-             focus:border-primary focus:outline-none transition-colors rounded-sm"
-/>
-
+          <div className="flex flex-col gap-6 fade-in-up max-w-4xl mx-auto" style={{ animationDelay: "0.1s" }}>
+            <div className="relative group">
+              <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                <Search className="w-5 h-5 text-slate-500 group-focus-within:text-sky-400 transition-colors" />
+              </div>
+              <Input
+                placeholder="Search items... camera, tent, tools..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full bg-slate-900/50 border border-slate-800 hover:border-slate-700 focus:border-sky-500/50 focus:ring-4 focus:ring-sky-500/10 rounded-2xl py-6 pl-12 text-lg text-slate-100 placeholder:text-slate-600 transition-all"
+              />
             </div>
 
-            <div className="flex gap-3 overflow-x-auto pb-2">
+            <div className="flex gap-2 overflow-x-auto pb-4 justify-center mask-linear">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${
-                   selectedCategory === cat
-  ? "bg-primary text-primary-foreground"
-  : "border border-slate-700 hover:border-primary/60 text-slate-100"
-
+                  className={`px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-300 ${
+                    selectedCategory === cat
+                      ? "bg-gradient-to-r from-sky-400 to-indigo-500 text-white shadow-lg shadow-indigo-500/25 scale-105"
+                      : "bg-slate-900 border border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-200 hover:border-slate-700"
                   }`}
                 >
                   {cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -152,70 +145,80 @@ const loadUserRequests = async () => {
 
       {/* Items Grid */}
       <section className="px-8 pb-24 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredItems.map((item, idx) => (
             <div
               key={item.id}
-              className="stagger-in border border-slate-800 bg-slate-900 rounded-2xl hover-lift cursor-pointer transition-all duration-300 overflow-hidden shadow-sm hover:shadow-md group"
+              className="stagger-in bg-slate-900/40 border border-slate-800/60 rounded-3xl overflow-hidden hover:border-sky-500/30 hover:shadow-2xl hover:shadow-sky-900/10 transition-all duration-500 group flex flex-col"
               style={{ animationDelay: `${idx * 0.05}s` }}
             >
-              <div className="aspect-square w-full relative overflow-hidden">
+              <div className="aspect-[4/3] w-full relative overflow-hidden bg-slate-950">
                 <Image
                   src={`http://localhost:8000${item.image}`}
                   alt={item.name}
                   fill={true}
                   unoptimized={true}
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <div className="flex flex-col items-start gap-1">
+                        <span
+                            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md backdrop-blur-md ${
+                            item.status === "available"
+                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/20"
+                                : "bg-slate-500/20 text-slate-300 border border-slate-500/20"
+                            }`}
+                        >
+                            {item.status === "available" ? "Available" : "Borrowed"}
+                        </span>
+                    </div>
+                    <div className="flex items-center gap-1 bg-slate-950/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/5">
+                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                        <span className="font-bold text-xs text-slate-200">{item.ownerRating.toFixed(1)}</span>
+                    </div>
+                </div>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="p-5 flex-1 flex flex-col gap-4">
                 <div>
-                  <h3 className="text-lg font-black leading-tight text-slate-100">{item.name}</h3>
+                  <div className="flex justify-between items-start gap-2 mb-1">
+                     <h3 className="text-xl font-bold leading-tight text-slate-100 group-hover:text-sky-400 transition-colors">{item.name}</h3>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                     <span className="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center text-xs text-indigo-300 font-bold">
+                        {item.ownerName.charAt(0)}
+                     </span>
+                     <span>{item.ownerName}</span>
+                     <span className="w-1 h-1 rounded-full bg-slate-700" />
+                     <span className="truncate">{item.category}</span>
+                  </div>
                   {item.description && (
-                    <p className="text-sm text-slate-400 mt-2 line-clamp-2">
+                    <p className="text-sm text-slate-400 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between text-sm">
-                  <div>
-                    <p className="font-semibold text-slate-100">{item.ownerName}</p>
-                    
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Star className="w-4 h-4 fill-indigo-400 text-indigo-400" />
-                    <span className="font-semibold text-slate-100">{item.ownerRating.toFixed(1)}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-<div className="flex flex-col items-start gap-2">
-  <span
-    className={`text-xs font-semibold px-3 py-1 rounded-full ${
-      item.status === "available"
-        ? "bg-green-500/20 text-green-400"
-        : "bg-slate-700 text-slate-400"
-    }`}
-  >
-    {item.status === "available" ? "Available" : "Borrowed"}
-  </span>
-  <p className="text-xs text-slate-400 ml-1">{item.condition}</p>
-</div>
-
-<Button
-  size="sm"
-  disabled={
-    item.status !== "available" ||
-    userRequests.some(r => r.itemId === item.id)
-  }
-  className="bg-indigo-500 text-indigo-50 font-semibold interactive-grow disabled:opacity-50"
-  onClick={() => setSelectedItem(item)}
->
-  {userRequests.some(r => r.itemId === item.id) ? "Requested" : "Request"}
-</Button>
-
+                <div className="mt-auto pt-4 border-t border-slate-800/50 flex items-center justify-between">
+                   <p className="text-xs font-medium text-slate-500 bg-slate-800/50 px-2 py-1 rounded-md">
+                      {item.condition}
+                   </p>
+                   <Button
+                        size="sm"
+                        disabled={
+                            item.status !== "available" ||
+                            userRequests.some(r => r.itemId === item.id)
+                        }
+                        className={`font-semibold shadow-lg transition-all duration-300 ${
+                            userRequests.some(r => r.itemId === item.id) 
+                            ? "bg-slate-800 text-slate-400"
+                            : "bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5"
+                        }`}
+                        onClick={() => setSelectedItem(item)}
+                    >
+                        {userRequests.some(r => r.itemId === item.id) ? "Requested" : "Request Item"}
+                    </Button>
                 </div>
               </div>
             </div>

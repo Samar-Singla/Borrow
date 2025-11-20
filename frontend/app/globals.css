@@ -5,43 +5,44 @@
 
 /* In your globals.css */
 :root {
-  --background-rgb: 10, 10, 10;
-  --foreground-rgb: 245, 245, 245;
-  --card-rgb: 20, 20, 20;
-  --border-rgb: 255, 255, 255;
-  --primary-rgb: 9, 107, 251; /* A modern blue, e.g., #096bfb */
+  --background-rgb: 2, 6, 23; /* Deep slate 950 */
+  --foreground-rgb: 248, 250, 252; /* Slate 50 */
+  --card-rgb: 15, 23, 42; /* Slate 900 */
+  --border-rgb: 30, 41, 59; /* Slate 800 */
+  --primary-rgb: 56, 189, 248; /* Sky 400 - Electric Blue/Cyan */
+  --secondary-rgb: 99, 102, 241; /* Indigo 500 */
 
   --background: rgb(var(--background-rgb));
   --foreground: rgb(var(--foreground-rgb));
   --card: rgb(var(--card-rgb));
-  --border: rgba(var(--border-rgb), 0.1);
+  --border: rgba(var(--border-rgb), 0.5);
   
   --primary: rgb(var(--primary-rgb));
-  --primary-foreground: 255, 255, 255;
+  --primary-foreground: 15, 23, 42;
   
-  --muted: rgb(var(--card-rgb));
-  --muted-foreground: rgb(160, 160, 160);
+  --muted: rgb(30, 41, 59);
+  --muted-foreground: rgb(148, 163, 184);
 
-  --radius: 0.8rem; /* For border-radius */
+  --radius: 1rem; 
 }
 
 .dark {
-  --background: oklch(0.97 0.01 240);
-  --foreground: oklch(0.15 0.02 240);
-  --card: oklch(0.99 0.01 240);
-  --card-foreground: oklch(0.15 0.02 240);
-  --popover: oklch(0.98 0 0);
-  --popover-foreground: oklch(0.15 0 0);
-  --primary: oklch(0.5 0.12 260);
-  --primary-foreground: oklch(0.97 0 0);
-  --secondary: oklch(0.65 0.08 160);
-  --secondary-foreground: oklch(0.15 0 0);
-  --accent: oklch(0.72 0.06 40);
-  --accent-foreground: oklch(0.15 0 0);
-  --muted: oklch(0.72 0.02 240);
-  --muted-foreground: oklch(0.45 0.04 240);
-  --border: oklch(0.9 0.01 240);
-  --input: oklch(0.96 0 0);
+  --background: oklch(0.1 0.02 240); /* Deep blue-black */
+  --foreground: oklch(0.98 0.01 240);
+  --card: oklch(0.15 0.03 240);
+  --card-foreground: oklch(0.98 0.01 240);
+  --popover: oklch(0.15 0.03 240);
+  --popover-foreground: oklch(0.98 0.01 240);
+  --primary: oklch(0.6 0.18 250); /* Electric Blue */
+  --primary-foreground: oklch(0.1 0.02 240);
+  --secondary: oklch(0.65 0.15 280); /* Violet */
+  --secondary-foreground: oklch(0.1 0.02 240);
+  --accent: oklch(0.7 0.15 160); /* Teal accent */
+  --accent-foreground: oklch(0.1 0.02 240);
+  --muted: oklch(0.25 0.03 240);
+  --muted-foreground: oklch(0.7 0.02 240);
+  --border: oklch(0.25 0.03 240);
+  --input: oklch(0.25 0.03 240);
 }
 
 @theme inline {

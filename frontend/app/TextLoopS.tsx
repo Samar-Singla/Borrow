@@ -4,55 +4,75 @@ import React from "react"
 
 const TextLoop: React.FC = () => {
   return (
-    <div id="loop">
-      <h1>
-        <b>BUY</b>SELL <b><i>BORROW</i></b> <span>LEND</span>BUY
-        <span><i>SHARE</i></span>
-      </h1>
-      <h1>
-        <b>BUY</b>SELL <b><i>BORROW</i></b> <span>LEND</span>BUY
-        <span><i>SHARE</i></span>
-      </h1>
-      <h1>
-        <b>BUY</b>SELL <b><i>BORROW</i></b> <span>LEND</span>BUY
-        <span><i>SHARE</i></span>
-      </h1>
-     <h1>
-        <b>BUY</b>SELL <b><i>BORROW</i></b> <span>LEND</span>BUY
-        <span><i>SHARE</i></span>
-      </h1>
+    <div className="loop-wrapper">
+      <div className="loop-track">
+        <h1>
+          <b>BUY</b> SELL <b><i>BORROW</i></b> <span>LEND</span> BUY
+          <span><i>SHARE</i></span>
+        </h1>
+        <h1>
+          <b>BUY</b> SELL <b><i>BORROW</i></b> <span>LEND</span> BUY
+          <span><i>SHARE</i></span>
+        </h1>
+        <h1>
+          <b>BUY</b> SELL <b><i>BORROW</i></b> <span>LEND</span> BUY
+          <span><i>SHARE</i></span>
+        </h1>
+        <h1>
+          <b>BUY</b> SELL <b><i>BORROW</i></b> <span>LEND</span> BUY
+          <span><i>SHARE</i></span>
+        </h1>
+      </div>
       <style jsx>{`
-        #loop {
-          display: flex;
-          position: absolute;
-          top: 56.5%;
-          height: 25%;
+        .loop-wrapper {
+          position: relative;
           width: 100%;
-          font-size: 100px;
-          white-space: nowrap;
-          font-family: gilroy, sans-serif;
           overflow: hidden;
+          white-space: nowrap;
+          font-family: "Geist", "Inter", sans-serif;
+          z-index: 0;
+          margin-top: 4rem;
+          margin-bottom: 6rem;
+          display: flex;
+          justify-content: center;
+          opacity: 0.2;
+          mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
         }
 
-        #loop > h1 {
-          font-weight: 400;
-          animation: anim 15s linear infinite;
+        .loop-track {
+          display: flex;
+          width: max-content;
+          animation: scrollLoop 25s linear infinite reverse; /* Reverse direction for variety */
+        }
+
+        .loop-track h1 {
           margin: 0;
-          padding-right: 50px;
+          font-weight: 800;
+          line-height: 1;
+          color: rgba(255,255,255,0.1);
+          letter-spacing: -0.02em;
+          padding-right: 4rem;
+          font-size: 6rem;
         }
 
-        #loop > h1 > span {
-          -webkit-text-stroke: 1.2px rgb(59, 130, 246);
+        .loop-track h1 b {
+          color: rgba(255,255,255,0.15);
+        }
+
+        .loop-track h1 span {
+          -webkit-text-stroke: 1px rgba(56, 189, 248, 0.25);
           color: transparent;
-          font-weight: 500;
+          font-style: italic;
         }
 
-        @keyframes anim {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-100%);
+        @keyframes scrollLoop {
+          from { transform: translateX(0); }
+          to { transform: translateX(-25%); }
+        }
+
+        @media (max-width: 768px) {
+          .loop-track h1 {
+            font-size: 4rem;
           }
         }
       `}</style>

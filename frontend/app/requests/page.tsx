@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, XCircle, Loader2, Clock, Package } from "lucide-react"
+import { CheckCircle, XCircle, Loader2, Clock, Package, Star } from "lucide-react"
 import { useAuth } from "@/contexts/AuthContext"
 import { requestsService, type BorrowRequest } from "@/lib/requests"
 import { ProtectedRoute } from "@/components/ProtectedRoute"
@@ -110,12 +110,11 @@ function RequestsContent() {
 
   if (loading) {
     return (
-   <main className="min-h-screen bg-gradient-to-b from-[#0A192F] via-[#0F2850] to-[#0A192F] text-foreground">
-
+      <main className="min-h-screen bg-[#020617] text-foreground pt-20">
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="space-y-4 text-center">
-            <Loader2 className="w-12 h-12 animate-spin mx-auto text-primary" />
-            <p className="text-muted-foreground">Loading requests...</p>
+            <Loader2 className="w-12 h-12 animate-spin mx-auto text-sky-400" />
+            <p className="text-slate-400">Loading requests...</p>
           </div>
         </div>
       </main>
@@ -123,104 +122,106 @@ function RequestsContent() {
   }
 
   return (
-<main className="min-h-screen bg-gradient-to-b from-[#0A192F] via-[#0F2850] to-[#0A192F] text-foreground">
-
-
-
-
+    <main className="min-h-screen bg-[#020617] text-foreground pt-8">
       <section className="px-8 py-12 max-w-7xl mx-auto">
-        <div className="fade-in-up mb-12">
-          <h1 className="text-5xl font-black text-balance-tight">Requests</h1>
-          <p className="text-muted-foreground mt-2">Manage borrow requests for your items</p>
+        <div className="fade-in-up mb-16 text-center">
+          <h1 className="text-5xl font-black text-slate-50 mb-3">Requests</h1>
+          <p className="text-slate-400 text-lg">Manage your community exchanges</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-12">
           {/* Incoming Requests */}
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-black">Incoming Requests</h2>
-              {incomingRequests.length > 0 && (
-                <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold">
-                  {incomingRequests.filter(r => r.status === "pending").length} pending
-                </span>
-              )}
+          <div className="space-y-8">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+              <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-3">
+                Incoming
+                {incomingRequests.length > 0 && (
+                  <span className="px-2.5 py-0.5 bg-sky-500/20 text-sky-400 rounded-full text-xs font-bold border border-sky-500/20">
+                    {incomingRequests.filter(r => r.status === "pending").length} NEW
+                  </span>
+                )}
+              </h2>
             </div>
 
             {incomingRequests.length === 0 ? (
-              <div className="border border-border/60 bg-card rounded-2xl p-12 text-center space-y-3">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto">
-                  <Package className="w-8 h-8 text-muted-foreground" />
+              <div className="border border-dashed border-slate-800 bg-slate-900/30 rounded-3xl p-16 text-center space-y-4">
+                <div className="w-16 h-16 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto ring-1 ring-white/5">
+                  <Package className="w-8 h-8 text-slate-600" />
                 </div>
-                <p className="font-semibold">No incoming requests</p>
-                <p className="text-sm text-muted-foreground">
-                  Requests for your items will appear here
-                </p>
+                <div>
+                    <p className="font-bold text-slate-300 text-lg">No incoming requests</p>
+                    <p className="text-slate-500 mt-1">When someone wants your items, they'll show up here.</p>
+                </div>
               </div>
             ) : (
               <div className="space-y-4">
                 {incomingRequests.map((req, idx) => (
                   <div
                     key={req.id}
-                    className="stagger-in border border-border/60 bg-card rounded-2xl p-6 space-y-4"
+                    className="stagger-in border border-slate-800 bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 space-y-5 shadow-sm hover:border-sky-500/30 transition-colors"
                     style={{ animationDelay: `${idx * 0.05}s` }}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-lg font-black">{req.itemName}</h3>
-                        <p className="text-sm text-muted-foreground">{req.requesterName}</p>
-                        <p className="text-xs text-muted-foreground">{req.requesterEmail}</p>
+                        <h3 className="text-lg font-bold text-slate-100">{req.itemName}</h3>
+                        <div className="flex items-center gap-2 mt-1">
+                            <div className="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center text-xs text-indigo-300 font-bold">
+                                {req.requesterName.charAt(0)}
+                            </div>
+                            <span className="text-sm text-slate-400">{req.requesterName}</span>
+                        </div>
                       </div>
                       <div
-                        className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold ${getStatusColor(req.status)}`}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${getStatusColor(req.status)}`}
                       >
                         {getStatusIcon(req.status)}
-                        {req.status.charAt(0).toUpperCase() + req.status.slice(1)}
+                        {req.status}
                       </div>
                     </div>
 
+                    {/* Urgency / Context */}
                     {req.rating > 0 && (
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-muted-foreground">Urgency:</span>
-                        <div className="flex gap-1">
-                          {Array.from({ length: req.rating }).map((_, i) => (
-                            <span key={i} className="text-primary">★</span>
-                          ))}
+                        <div className="bg-slate-950/50 rounded-xl p-3 flex items-center gap-3 border border-white/5">
+                            <span className="text-xs font-bold text-slate-500 uppercase">Urgency</span>
+                             <div className="flex gap-0.5">
+                                {Array.from({ length: 5 }).map((_, i) => (
+                                    <Star 
+                                        key={i} 
+                                        className={`w-3.5 h-3.5 ${i < req.rating ? "fill-amber-400 text-amber-400" : "text-slate-700"}`} 
+                                    />
+                                ))}
+                            </div>
                         </div>
-                      </div>
                     )}
 
+                    {/* Actions */}
                     {req.status === "pending" && (
-                      <div className="flex gap-2 pt-4 border-t border-border">
+                      <div className="grid grid-cols-2 gap-3 pt-2">
                         <Button
                           onClick={() => handleApprove(req.id)}
                           disabled={processingId === req.id}
-                          className="flex-1 bg-accent text-accent-foreground font-semibold interactive-grow flex items-center justify-center gap-2"
+                          className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 font-bold"
                         >
-                          {processingId === req.id ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                          ) : (
-                            <>
-                              <CheckCircle className="w-4 h-4" /> Approve
-                            </>
-                          )}
+                          {processingId === req.id ? <Loader2 className="w-4 h-4 animate-spin" /> : "Approve"}
                         </Button>
                         <Button
                           onClick={() => handleReject(req.id)}
                           disabled={processingId === req.id}
-                          variant="outline"
-                          className="flex-1 interactive-grow flex items-center justify-center gap-2"
+                          className="bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 font-bold"
                         >
-                          <XCircle className="w-4 h-4" /> Reject
+                          Reject
                         </Button>
                       </div>
                     )}
 
                     {req.status === "approved" && (
-                      <div className="pt-4 border-t border-border">
-                        <p className="text-sm text-accent font-semibold">
-                          ✓ Approved - Contact the requester to arrange pickup
-                        </p>
-                      </div>
+                       <div className="bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-3 flex items-start gap-3">
+                          <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                          <div>
+                              <p className="text-sm font-bold text-emerald-400">Request Approved</p>
+                              <p className="text-xs text-emerald-300/70 mt-0.5">Please coordinate the exchange via email: <span className="text-emerald-200 underline">{req.requesterEmail}</span></p>
+                          </div>
+                       </div>
                     )}
                   </div>
                 ))}
@@ -229,29 +230,22 @@ function RequestsContent() {
           </div>
 
           {/* Outgoing Requests */}
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-black">My Requests</h2>
-              {outgoingRequests.length > 0 && (
-                <span className="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-sm font-semibold">
-                  {outgoingRequests.length} total
-                </span>
-              )}
+          <div className="space-y-8">
+             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+              <h2 className="text-2xl font-bold text-slate-100">Sent Requests</h2>
             </div>
 
             {outgoingRequests.length === 0 ? (
-              <div className="border border-border/60 bg-card rounded-2xl p-12 text-center space-y-3">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto">
-                  <Clock className="w-8 h-8 text-muted-foreground" />
+               <div className="border border-dashed border-slate-800 bg-slate-900/30 rounded-3xl p-16 text-center space-y-4">
+                <div className="w-16 h-16 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto ring-1 ring-white/5">
+                  <Clock className="w-8 h-8 text-slate-600" />
                 </div>
-                <p className="font-semibold">No outgoing requests</p>
-                <p className="text-sm text-muted-foreground">
-                  Items you request will appear here
-                </p>
+                <div>
+                    <p className="font-bold text-slate-300 text-lg">No sent requests</p>
+                    <p className="text-slate-500 mt-1">Items you request from others will appear here.</p>
+                </div>
                 <Link href="/explore">
-                  <Button className="bg-primary text-primary-foreground font-semibold interactive-grow mt-4">
-                    Explore Items
-                  </Button>
+                    <Button variant="link" className="text-sky-400 font-bold mt-2">Browse Items &rarr;</Button>
                 </Link>
               </div>
             ) : (
@@ -259,48 +253,48 @@ function RequestsContent() {
                 {outgoingRequests.map((req, idx) => (
                   <div
                     key={req.id}
-                    className="stagger-in border border-border/60 bg-card rounded-2xl p-6 space-y-4"
-                    style={{ animationDelay: `${idx * 0.05}s` }}
+                     className="stagger-in border border-slate-800 bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 space-y-5 shadow-sm"
+                     style={{ animationDelay: `${idx * 0.05}s` }}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-lg font-black">{req.itemName}</h3>
-                        <p className="text-sm text-muted-foreground">From: {req.ownerName}</p>
+                        <h3 className="text-lg font-bold text-slate-100">{req.itemName}</h3>
+                        <p className="text-sm text-slate-500 mt-1">Owner: <span className="text-slate-300">{req.ownerName}</span></p>
                       </div>
                       <div
-                        className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold ${getStatusColor(req.status)}`}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${getStatusColor(req.status)}`}
                       >
                         {getStatusIcon(req.status)}
-                        {req.status.charAt(0).toUpperCase() + req.status.slice(1)}
+                        {req.status}
                       </div>
                     </div>
 
                     {req.status === "pending" && (
-                      <div className="pt-4 border-t border-border">
-                        <Button
-                          onClick={() => handleCancelRequest(req.id)}
-                          disabled={processingId === req.id}
-                          variant="outline"
-                          size="sm"
-                          className="w-full"
-                        >
-                          {processingId === req.id ? (
-                            <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                          ) : null}
-                          Cancel Request
-                        </Button>
-                      </div>
+                        <div className="pt-2">
+                            <Button
+                                onClick={() => handleCancelRequest(req.id)}
+                                disabled={processingId === req.id}
+                                variant="ghost"
+                                className="w-full text-slate-400 hover:text-red-400 hover:bg-red-500/10 h-auto py-2 text-xs font-semibold"
+                            >
+                                {processingId === req.id ? <Loader2 className="w-3 h-3 animate-spin mr-2" /> : null}
+                                Cancel Request
+                            </Button>
+                        </div>
                     )}
 
                     {req.status === "approved" && (
-                      <div className="pt-4 border-t border-border">
-                        <p className="text-sm text-accent font-semibold">
-                          ✓ Approved! Contact {req.ownerName} to arrange pickup
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {req.ownerEmail}
-                        </p>
-                      </div>
+                         <div className="bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-3 flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-400">
+                              <CheckCircle className="w-4 h-4" />
+                          </div>
+                          <div>
+                              <p className="text-sm font-bold text-emerald-400">Approved!</p>
+                              <p className="text-xs text-emerald-300/70 mt-1">
+                                  Contact <span className="font-semibold text-emerald-200">{req.ownerName}</span> at <span className="underline">{req.ownerEmail}</span> to pick up your item.
+                              </p>
+                          </div>
+                       </div>
                     )}
                   </div>
                 ))}
@@ -311,7 +305,7 @@ function RequestsContent() {
       </section>
     </main>
   )
-}
+  }
 
 export default function RequestsPage() {
   return (
