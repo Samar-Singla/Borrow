@@ -1,5 +1,6 @@
 :root {
-  --borrow-bg: #000000; /* Deep black for perfect background match */
+  /* Use the global background variable if possible, else fallback to the deep blue */
+  --borrow-bg: rgb(2, 6, 23); 
 }
 
 /* ============================
@@ -27,6 +28,7 @@
   scale: 1;
   opacity: 1;
   z-index: 1; /* stays behind text */
+  filter: brightness(0.7); /* Slightly darken image for premium feel */
 }
 
 /* ============================
@@ -41,28 +43,34 @@
   overflow: hidden;
   z-index: 2; /* above image */
   opacity: 0; /* hidden until GSAP shows it */
-  background: var(--borrow-bg); /* ensures smooth transition behind text */
+  /* Transparent background allows image to fade out to black behind it */
+  background: transparent; 
 }
 
 .textloop-track {
   display: flex;
   white-space: nowrap;
-  animation: marquee 18s linear infinite;
+  animation: marquee 25s linear infinite;
 }
 
 .textloop-track h1 {
   display: inline-block;
-  font-family: "Gilroy", sans-serif;
-  font-size: 5rem;
-  font-weight: 800;
-  color: white;
+  font-family: "Geist", "Inter", sans-serif;
+  font-size: 6rem; /* Larger for impact */
+  font-weight: 900;
+  color: rgba(255,255,255,0.9);
   margin: 0;
-  padding-right: 3rem; /* spacing between repeats */
+  padding-right: 4rem; /* spacing between repeats */
+  letter-spacing: -0.02em;
 }
 
 .textloop-track h1 span {
-  -webkit-text-stroke: 1px white;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.5);
   color: transparent;
+}
+
+.textloop-track h1 b {
+  color: var(--primary);
 }
 
 @keyframes marquee {
@@ -71,5 +79,11 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .textloop-track h1 {
+    font-size: 4rem;
   }
 }

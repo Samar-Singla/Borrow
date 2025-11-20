@@ -3,14 +3,15 @@ require('dotenv').config();
 
 // Create the connection pool
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'user',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'olx',
+  host: 'localhost',
+  user: 'user',
+  password: 'Abcd@1234',
+  database: 'olxx',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
 });
+
 
 // Test the connection
 pool.getConnection()

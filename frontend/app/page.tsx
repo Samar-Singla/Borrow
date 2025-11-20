@@ -31,19 +31,18 @@ export default function HomePage() {
       {/* 6. UPDATED: Navigation with CSS Module classes */}
       <header className={styles.header}>
         <nav className={styles.nav}>
-          <div className={styles.logoContainer}>
-            <div className={styles.logoBox}>
-              {/* Logo SVG is UNCHANGED */}
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="rgb(var(--primary-foreground))" fillOpacity="0.5"/>
-                <path d="M2 7L12 12L22 7" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M12 12V22" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M22 17L12 12" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M2 17L12 12" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <span className={styles.logoText}>BORROW</span>
-          </div>
+<div className={styles.logoContainer}>
+  <div className={styles.logoBox}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="#ffffff" />
+      <path d="M2 7L12 12L22 7" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M12 12V22" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M22 17L12 12" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M2 17L12 12" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  </div>
+  <span className={styles.logoText}>BORROW</span>
+</div>
           
           {/* Navigation Links (Logic UNCHANGED) */}
           <div className={styles.navLinks}>
@@ -304,19 +303,85 @@ export default function HomePage() {
       {/* Footer */}
       <footer className={styles.footer}>
         <div className={styles.footerContent}>
-          <div className={styles.logoContainer}>
-            <div className={styles.logoBox} style={{ width: '1.75rem', height: '1.75rem' }}>
-               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="rgb(var(--primary-foreground))" fillOpacity="0.5"/>
-                <path d="M2 7L12 12L22 7" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M12 12V22" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M22 17L12 12" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M2 17L12 12" stroke="rgb(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+          
+          {/* Brand Column */}
+          <div className={styles.footerBrand}>
+            <div className={styles.logoContainer}>
+              <div className={styles.logoBox} style={{ width: '2rem', height: '2rem' }}>
+                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="white" fillOpacity="0.9"/>
+                  <path d="M2 7L12 12L22 7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 12V22" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M22 17L12 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 17L12 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <span className={styles.logoText} style={{ fontSize: '1.25rem' }}>BORROW</span>
             </div>
-            <span className={styles.logoText} style={{ fontSize: '1.125rem' }}>BORROW</span>
+            <p className={styles.footerBrandDesc}>
+              The world's most trusted community sharing platform. 
+              Borrow what you need, lend what you don't.
+            </p>
           </div>
-          <p className={styles.footerCopyright}>© 2025 Borrow. Share smarter. Live better.</p>
+
+          {/* Product Column */}
+          <div className={styles.footerColumn}>
+            <h4 className={styles.footerColTitle}>Product</h4>
+            <div className={styles.footerLinks}>
+              <Link href="/explore" className={styles.footerLink}>Explore</Link>
+              <Link href="/how-it-works" className={styles.footerLink}>How it Works</Link>
+              <Link href="/pricing" className={styles.footerLink}>Pricing</Link>
+              <Link href="/trust" className={styles.footerLink}>Trust & Safety</Link>
+            </div>
+          </div>
+
+          {/* Company Column */}
+          <div className={styles.footerColumn}>
+            <h4 className={styles.footerColTitle}>Company</h4>
+            <div className={styles.footerLinks}>
+              <Link href="/about" className={styles.footerLink}>About Us</Link>
+              <Link href="/careers" className={styles.footerLink}>Careers</Link>
+              <Link href="/blog" className={styles.footerLink}>Blog</Link>
+              <Link href="/contact" className={styles.footerLink}>Contact</Link>
+            </div>
+          </div>
+
+          {/* Newsletter Column */}
+          <div className={styles.footerColumn}>
+            <h4 className={styles.footerColTitle}>Stay Updated</h4>
+            <div className={styles.footerLinks}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--muted-foreground)', lineHeight: 1.5 }}>
+                Join 28,000+ sharers getting weekly updates.
+              </p>
+              <div className={styles.newsletterForm}>
+                <input 
+                  type="email" 
+                  placeholder="Enter email" 
+                  className={styles.footerInput}
+                />
+                <button className={styles.footerButton}>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Footer Bottom */}
+        <div className={styles.footerBottom}>
+          <p className={styles.footerCopyright}>© 2025 Borrow Inc. All rights reserved.</p>
+          <div className={styles.footerSocials}>
+             <a href="#" className={styles.socialIcon} aria-label="Twitter">
+               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-12.7 12.5 4.1 1.2 8.3-2.3 8.3-2.3s-5.1-1.5-5.8-6.3c1.8 1.1 3.6.7 3.6.7-4.3-1.2-4.9-7.9-4.9-7.9s1.5 1 3.5 1.1c-2.9-2.5-1.2-8.2-1.2-8.2z"/></svg>
+             </a>
+             <a href="#" className={styles.socialIcon} aria-label="Instagram">
+               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+             </a>
+             <a href="#" className={styles.socialIcon} aria-label="LinkedIn">
+               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+             </a>
+          </div>
         </div>
       </footer>
     </main>
